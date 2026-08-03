@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="3.png">
+</head>
+<body>
+    
+    <header>
+        <!-- <div class="container">
+            <a href="index.html"><img src="3.png" alt="logo"></a>
+            <h1 style="font-size: 30px;">УСО «Логишинский дом милосердия»</h1>
+            <nav>
+                <ul>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="staff.html">Персонал</a></li>
+                    
+                </ul>
+            </nav>
+        </div> -->
+        <div class="navbar">
+            <a  class="imgnavbar"href="index.html"><img src="3.png" alt="logo"></a>
+            <a href="index.html">Главная</a>
+            <div class="dropdown">
+                <button class="dropbtn">Меню
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <!-- <a href="about.html">О нас</a> -->
+                    <a href="services.html">Услуги</a>
+                    <a href="contacts.html">Контакты</a>
+                    <!-- <a href="staff.html">Сотрудники</a> -->
+                    <a href="gallery.html">Галерея</a>
+                    <a href="history.html">История</a>
+                    <a href="info.html">Документация</a>
+                </div>
+            </div>
+            <button class="vision-btn" onclick="toggleVision()">
+                👁 Версия для слабовидящих
+            </button>
+        </div>
+    </header>
+    <main>
+        <section class="hero reveal">
+            <div class="welcome">
+                <h2>УСО «Логишинский Дом Милосердия»</h2>
+            </div>
+        </section>
+
+        <section class="quote-section reveal">
+
+            <div class="quote-container">
+                <p id="dailyQuote">
+                    "Забота о человеке начинается с внимания"
+                </p>
+                <div class="quote-icon">
+                  ❤️
+                </div>
+            </div>
+        </section>
+
+        <section class="slider-section reveal">
+            <div class="container">
+                <div class="slider">
+                    <div class="slides">
+                        <img src="1.jpg" alt="Фото 1" class="slide active">
+                        <img src="2.jpg" alt="Фото 2" class="slide">
+                        <img src="4.jpg" alt="Фото 3" class="slide">
+                        <img src="5.jpg" alt="Фото 4" class="slide">
+                        <img src="6.jpg" alt="Фото 5" class="slide">
+                        <img src="7.jpg" alt="Фото 6" class="slide">
+                        <img src="8.jpg" alt="Фото 7" class="slide">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="services reveal">
+            <div class="container">
+                <h2 style="font-size: 35px; font-family: 'Rosarium', serif"><i>О нашем учреждении</i></h2>
+                <div class="indexDescript">
+
+                    <p>
+                        <b>Логишинский дом милосердия</b> — это учреждение социального обслуживания,
+                        созданное с целью заботы о людях, которые нуждаются в особом внимании,
+                        поддержке и постоянном уходе.
+                    </p>
+
+                    <p>
+                        Мы предоставляем комплекс социальных услуг для пожилых людей и людей
+                        с ограниченными возможностями, обеспечивая комфортное проживание,
+                        качественный уход, медицинское сопровождение и социальную защиту.
+                    </p>
+
+                    <p>
+                        Главная задача нашего учреждения — создать атмосферу тепла, уюта и
+                        доверия, где каждый человек чувствует себя нужным, окружённым заботой
+                        и уважением.
+                    </p>
+
+                    <p>
+                        Наш коллектив состоит из квалифицированных специалистов, которые
+                        ежедневно проявляют внимание, доброту и чуткость к каждому проживающему.
+                        Мы стремимся сделать жизнь наших подопечных более комфортной,
+                        насыщенной и достойной.
+                    </p>
+
+                    <p>
+                        В учреждении проводятся различные мероприятия, направленные на
+                        поддержание активного образа жизни, развитие творческих способностей,
+                        общение и социальную адаптацию.
+                    </p>
+                    <div class="motto">
+                        <h3>Наш девиз:</h3>
+                        <p>
+                            <i>
+                                «Рабіць дабро заўсёды,<br>
+                                Рабіць дабро ўсім,<br>
+                                Зла нікому, ніколі».
+                            </i>
+                        </p>
+                        <p>
+                            ❤️ <i>«Милосердие — это дорога, которая соединяет Бога и человека».</i>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <section class="map-section reveal">
+
+    <div class="container">
+        <h2 style="font-family:'Rosarium', serif">
+            Как нас найти
+        </h2>
+        <div class="map-container">
+            <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d19502.315939335247!2d25.982324834765624!3d52.337964899999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4727716978e22475%3A0xd42c53113c1be31c!2z0JTQvtC8INC80LjQu9C-0YHQtdGA0LTQuNGP!5e0!3m2!1sru!2sby!4v1785756610681!5m2!1sru!2sby" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+            frameborder="0">
+            </iframe>
+        </div>
+
+        <div class="address-box">
+            📍 
+            <b>Адрес:</b><br>
+            г.п. Логишин, ул. Томилова, 15
+            <br><br>
+            ☎
+            <b>Телефон:</b><br>
+            +375 (16) 568-54-99
+        </div>
+    </div>
+
+</section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 УСО "Логишинский дом милосердия". Все права защищены.</p>
+        </div>
+    </footer>
+    <button id="topBtn">
+        ↑
+    </button>
+    <script>
+        // Слайдер фото
+           const slides = document.querySelectorAll('.slide');
+            let currentIndex = 0;
+            const intervalTime = 2000; // Время показа одного фото в миллисекундах (3000 мс = 3 секунды)
+
+            function nextSlide() {
+                // Убираем видимость у текущего фото
+                slides[currentIndex].classList.remove('active');
+                // Считаем индекс следующего фото (если дошли до конца, вернемся к первому)
+                currentIndex = (currentIndex + 1) % slides.length;
+                // Делаем следующее фото видимым
+                slides[currentIndex].classList.add('active');
+            }
+            // Запускаем таймер автоматической смены
+            setInterval(nextSlide, intervalTime);
+
+
+          
+        //Скрипт версии для слабовидящих
+        function toggleVision() {
+            document.body.classList.toggle("vision-mode");
+            if(document.body.classList.contains("vision-mode")){
+                localStorage.setItem("visionMode", "enabled");
+            }
+            else{
+                localStorage.setItem("visionMode", "disabled");
+            }
+        }
+        // Проверяем при загрузке страницы
+        window.onload = function(){
+            if(localStorage.getItem("visionMode") === "enabled"){
+                document.body.classList.add("vision-mode");
+            }
+        }
+
+        //Плавное появление блоков при скроллинге
+        const reveals = document.querySelectorAll(".reveal");
+        function reveal(){
+            for(let i = 0; i < reveals.length; i++){
+                let windowHeight = window.innerHeight;
+                let elementTop = reveals[i].getBoundingClientRect().top;
+                let elementVisible = 100;
+            if(elementTop < windowHeight - elementVisible){
+                reveals[i].classList.add("active");
+            }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+
+        //Кнопка Наверх
+        let topBtn = document.getElementById("topBtn");
+        window.onscroll = function(){
+            if(document.documentElement.scrollTop > 400){
+                topBtn.style.display="block";
+            }
+            else{
+                topBtn.style.display="none";
+            }
+        };
+        topBtn.onclick=function(){
+            window.scrollTo({
+                top:0,
+                behavior:"smooth"
+            });
+        };
+
+        //Красивая цитата
+        const quotes = [
+            "Забота о человеке начинается с внимания",
+            "Доброе слово и искренняя забота способны изменить день человека",
+            "Главное богатство — это тепло человеческого общения",
+            "Каждый человек заслуживает уважения, поддержки и понимания",
+            "Милосердие начинается с желания помочь",
+            "Забота о ближнем делает мир добрее"
+        ];
+        let quoteIndex = 0;
+        const quote = document.getElementById("dailyQuote");
+        setInterval(()=>{
+            quote.style.opacity = 0;
+                setTimeout(()=>{
+                    quoteIndex++;
+                    if(quoteIndex >= quotes.length){
+                        quoteIndex = 0;
+                    }
+            quote.textContent = '"' + quotes[quoteIndex] + '"';
+            quote.style.opacity = 1;
+        },500);
+    },5000);
+    </script>
+</body>
+</html>

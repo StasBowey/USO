@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="3.png">
+</head>
+<body>
+    <header>
+        <!-- <div class="container">
+            <a href="index.html"><img src="3.png" alt="logo"></a>
+            <h1 style="font-size: 30px;">УСО «Логишинский дом милосердия»</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="staff.html">Персонал</a></li>
+                </ul>
+            </nav>
+        </div> -->
+        <div class="navbar">
+            <a href="index.html"><img src="3.png" alt="logo"></a>
+            <a href="index.html">Главная</a>
+            <div class="dropdown">
+                <button class="dropbtn">Меню
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <!-- <a href="about.html">О нас</a> -->
+                    <a href="services.html">Услуги</a>
+                    <a href="contacts.html">Контакты</a>
+                    <!-- <a href="staff.html">Сотрудники</a> -->
+                    <a href="gallery.html">Галерея</a>
+                    <a href="history.html">История</a>
+                    <a href="info.html">Документация</a>
+                </div>
+            </div>
+            <button class="vision-btn" onclick="toggleVision()">
+                👁 Версия для слабовидящих
+            </button>
+        </div>
+    </header>
+    
+    <main>
+        <section class="services reveal">
+            <div class="container">
+                <h2 style="font-family: 'Rosarium', serif">Наши услуги</h2>
+                <span class="description">
+                Учреждение социального обслуживания "Логишинский дом милосердия" предлагает широкий спектр социальных услуг, направленных на
+                поддержку и улучшение качества жизни наших подопечных. Наша главная цель — создать комфортные условия проживания и оказать
+                необходимую помощь тем, кто в этом нуждается. Мы предоставляем следующие услуги:
+                </span>
+                
+                <ul>
+                    <li>Постоянный уход и поддержка</li>
+                    <li>Социальная психологическая поддержка</li>
+                    <li>Организация досуга</li>
+                    <li>Питание и бытовые услуги</li>
+                    <li>Консультации и помощь семьям</li>
+                </ul>
+                <hr>
+                <span class="description">Наши услуги направлены на создание достойных условий жизни для людей, нуждающихся в помощи и заботе. Мы стремимся обеспечить каждому подопечному
+                комфорт, безопасность и душевное спокойствие.</span>
+            </div>
+             
+            <div class="help-block">
+                <div class="help-icon">
+                    ❤️
+                </div>
+
+                <h3>
+                    Поддержать Логишинский дом милосердия
+                </h3>
+
+                <p>
+                    Желающие оказать материальную помощь Дому Милосердия,
+                    улучшить качество жизни наших постояльцев могут сделать это
+                    через систему <b>ЕРИП</b>:
+                </p>
+
+                <div class="erip-box">
+                    <b>
+                        Благотворительность → Общественные объединения →
+                        Помощь детям, взрослым →
+                        Логишинский Дом Милосердия
+                    </b>
+                </div>
+
+                <p>
+                    Благодаря вашей поддержке многие пожилые люди и люди с инвалидностью
+                    смогут чувствовать заботу, внимание и поддержку. Наше служение
+                    человеку нуждается в финансовой, материальной и духовной помощи.
+                </p>
+
+                <p class="thanks">
+                    «Вялікі дзякуй!» ❤️
+                </p>
+
+                <p>
+                    С благодарностью молимся Богу, чтобы за каждое доброе дело,
+                    пожертвование и молитву Он наполнил вас Своими дарами.
+                </p>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 УСО "Логишинский дом милосердия". Все права защищены.</p>
+        </div>
+    </footer>
+<button id="topBtn">
+        ↑
+    </button>
+<script>
+    //Скрипт версии для слабовидящих
+        function toggleVision() {
+            document.body.classList.toggle("vision-mode");
+            if(document.body.classList.contains("vision-mode")){
+                localStorage.setItem("visionMode", "enabled");
+            }
+            else{
+                localStorage.setItem("visionMode", "disabled");
+            }
+        }
+        // Проверяем при загрузке страницы
+        window.onload = function(){
+            if(localStorage.getItem("visionMode") === "enabled"){
+                document.body.classList.add("vision-mode");
+            }
+        }
+
+        //Плавное появление блоков при скроллинге
+        const reveals = document.querySelectorAll(".reveal");
+        function reveal(){
+            for(let i = 0; i < reveals.length; i++){
+                let windowHeight = window.innerHeight;
+                let elementTop = reveals[i].getBoundingClientRect().top;
+                let elementVisible = 100;
+            if(elementTop < windowHeight - elementVisible){
+                reveals[i].classList.add("active");
+            }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        //Кнопка Наверх
+        let topBtn = document.getElementById("topBtn");
+        window.onscroll = function(){
+            if(document.documentElement.scrollTop > 400){
+                topBtn.style.display="block";
+            }
+            else{
+                topBtn.style.display="none";
+            }
+        };
+        topBtn.onclick=function(){
+            window.scrollTo({
+                top:0,
+                behavior:"smooth"
+            });
+        };
+</script>
+</body>
+</html>

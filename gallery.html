@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="3.png">
+</head>
+<body>
+
+<header>
+    <!-- <div class="container">
+        <a href="index.html"><img src="3.png" alt="logo"></a>
+        <h1 style="font-size: 30px;">УСО «Логишинский дом милосердия»</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="services.html">Услуги</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="staff.html">Персонал</a></li>
+            </ul>
+        </nav>
+    </div> -->
+    <div class="navbar">
+            <a href="index.html"><img src="3.png" alt="logo"></a>
+            <a href="index.html">Главная</a>
+            <div class="dropdown">
+                <button class="dropbtn">Меню
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <!-- <a href="about.html">О нас</a> -->
+                    <a href="services.html">Услуги</a>
+                    <a href="contacts.html">Контакты</a>
+                    <!-- <a href="staff.html">Сотрудники</a> -->
+                    <a href="gallery.html">Галерея</a>
+                    <a href="history.html">История</a>
+                    <a href="info.html">Документация</a>
+                </div>
+            </div>
+            <button class="vision-btn" onclick="toggleVision()">
+                👁 Версия для слабовидящих
+            </button>
+        </div>
+</header>
+
+<section class="gallery-section reveal">
+    <div class="container">
+
+        <div class="gallery-buttons">
+            <button onclick="filterGallery('all', this)" class="active-filter">Все</button>
+            <button onclick="filterGallery('territory', this)">Территория</button>
+            <button onclick="filterGallery('events', this)">Мероприятия</button>
+            <button onclick="filterGallery('staff', this)">Персонал</button>
+        </div>
+
+        <div class="gallery-grid">
+            <img src="1.jpg" data-category="territory" class="gallery-img">
+            <img src="2.jpg" data-category="territory" class="gallery-img">
+            <img src="4.jpg" data-category="territory" class="gallery-img">
+            <img src="5.jpg" data-category="territory" class="gallery-img">
+            <img src="6.jpg" data-category="events" class="gallery-img">
+            <img src="7.jpg" data-category="events" class="gallery-img">
+            <img src="8.jpg" data-category="events" class="gallery-img">
+            <img src="8.jpg" data-category="events" class="gallery-img">
+            <img src="8.jpg" data-category="events" class="gallery-img">
+            <img src="8.jpg" data-category="events" class="gallery-img">
+            <img src="8.jpg" data-category="events" class="gallery-img">
+            <img src="8.jpg" data-category="events" class="gallery-img">
+            <img src="8.jpg" data-category="events" class="gallery-img">
+            <img src="8.jpg" data-category="events" class="gallery-img">
+            <img src="8.jpg" data-category="events" class="gallery-img">
+            <img src="8.jpg" data-category="events" class="gallery-img">
+            <img src="8.jpg" data-category="events" class="gallery-img">
+            <img src="8.jpg" data-category="events" class="gallery-img">
+            <img src="8.jpg" data-category="events" class="gallery-img">
+            <img src="8.jpg" data-category="events" class="gallery-img">
+            <img src="8.jpg" data-category="events" class="gallery-img">
+        </div>
+    </div>
+</section>       
+
+<!-- Окно просмотра фото -->
+        <div class="photo-modal" id="photoModal">
+            <span class="close-photo">
+                &times;
+            </span>
+            <button class="prev-photo">
+                ❮
+            </button>
+            <div class="photo-content">
+                <img id="modalImage">
+                <div class="photo-counter" id="photoCounter">
+                    1 / 1
+                </div>
+            </div>
+            <button class="next-photo">
+                ❯
+            </button>
+        </div>
+
+<button id="topBtn">
+        ↑
+    </button>
+    
+        
+    
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 УСО "Логишинский дом милосердия". Все права защищены.</p>
+    </div>
+</footer>
+<script>
+    //Скрипт версии для слабовидящих
+        function toggleVision() {
+            document.body.classList.toggle("vision-mode");
+            if(document.body.classList.contains("vision-mode")){
+                localStorage.setItem("visionMode", "enabled");
+            }
+            else{
+                localStorage.setItem("visionMode", "disabled");
+            }
+        }
+        // Проверяем при загрузке страницы
+        window.addEventListener("load", function () {
+    if (localStorage.getItem("visionMode") === "enabled") {
+        document.body.classList.add("vision-mode");
+    }
+});
+
+        //Плавное появление блоков при скроллинге
+        const reveals = document.querySelectorAll(".reveal");
+        function reveal(){
+            for(let i = 0; i < reveals.length; i++){
+                let windowHeight = window.innerHeight;
+                let elementTop = reveals[i].getBoundingClientRect().top;
+                let elementVisible = 100;
+            if(elementTop < windowHeight - elementVisible){
+                reveals[i].classList.add("active");
+            }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        //Кнопка Наверх
+        let topBtn = document.getElementById("topBtn");
+        window.onscroll = function(){
+            if(document.documentElement.scrollTop > 400){
+                topBtn.style.display="block";
+            }
+            else{
+                topBtn.style.display="none";
+            }
+        };
+        topBtn.onclick=function(){
+            window.scrollTo({
+                top:0,
+                behavior:"smooth"
+            });
+        };
+
+        let currentImages = [];
+        let currentIndex = 0;
+        const photoCounter = document.getElementById("photoCounter");
+        // фильтр категорий
+        function filterGallery(category, button){
+            document.querySelectorAll(".gallery-buttons button")
+
+            .forEach(btn => btn.classList.remove("active-filter"));
+
+            button.classList.add("active-filter");
+
+            const images = document.querySelectorAll(".gallery-img");
+
+            images.forEach(img => {
+                clearTimeout(img.hideTimer);
+                if(category === "all" || img.dataset.category === category){
+                    img.style.display = "block";
+                    requestAnimationFrame(() => {
+                        img.classList.remove("hidden");
+                    });
+                } else {
+                    img.classList.add("hidden");
+                    img.hideTimer = setTimeout(() => {
+                        img.style.display = "none";
+                    }, 350);
+                }
+            });
+        }
+        // открытие фото
+        const galleryImages=document.querySelectorAll(".gallery-img");
+        const modal=document.getElementById("photoModal");
+        const modalImage=document.getElementById("modalImage");
+        galleryImages.forEach((img)=>{
+            img.onclick=function(){
+                currentImages=[];
+                // собираем только видимые фото
+                document.querySelectorAll(".gallery-img").forEach(photo=>{
+                    if(getComputedStyle(photo).display !== "none"){
+                        currentImages.push(photo.src);
+                    }
+                });
+                currentIndex=currentImages.indexOf(img.src);
+                showPhoto();
+                modal.style.display="flex";
+
+                document.body.style.overflow="hidden";
+            }
+        });
+        // показать фото
+        function showPhoto(){
+            modalImage.style.animation="none";
+            setTimeout(()=>{
+                modalImage.src=currentImages[currentIndex];
+                // запускаем новую анимацию
+                modalImage.style.animation="photoAppear .35s ease";
+            },50);
+            // обновляем счетчик
+            photoCounter.textContent =
+            (currentIndex + 1) + " / " + currentImages.length;
+        }
+        // вперед
+        document.querySelector(".next-photo").onclick=function(){
+            currentIndex++;
+            if(currentIndex>=currentImages.length){
+                currentIndex=0;
+            }
+            showPhoto();
+        }
+        // назад
+        document.querySelector(".prev-photo").onclick=function(){
+            currentIndex--;
+            if(currentIndex<0){
+                currentIndex=currentImages.length-1;
+            }
+            showPhoto();
+        }
+        // закрытие
+        document.querySelector(".close-photo").onclick=function(){
+            modal.style.display="none";
+
+            document.body.style.overflow="";
+        }
+        // закрытие при клике вне фото
+        modal.onclick=function(e){
+            if(e.target===modal){
+                modal.style.display="none";
+
+                document.body.style.overflow="";
+            }
+        }
+        // управление стрелками клавиатуры
+        document.addEventListener("keydown",function(e){
+            if(modal.style.display=="flex"){
+                if(e.key==="ArrowRight"){
+                    document.querySelector(".next-photo").click();
+                }
+                if(e.key==="ArrowLeft"){
+                    document.querySelector(".prev-photo").click();
+                }
+                if(e.key==="Escape"){
+                    modal.style.display="none";
+
+                    document.body.style.overflow="";
+                }
+            }
+        });
+        document.querySelector(".close-photo").onclick=function(){
+            modal.style.display="none";
+            document.body.style.overflow="";
+        }
+        modal.onclick=function(e){
+            if(e.target===modal){
+                modal.style.display="none";
+                document.body.style.overflow="";
+            }
+        }
+        filterGallery("all", document.querySelector(".gallery-buttons button"));
+</script>
+</body>
+</html>

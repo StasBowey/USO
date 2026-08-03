@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="3.png">
+</head>
+<body>
+
+<header>
+    <!-- <div class="container">
+        <a href="index.html"><img src="3.png" alt="logo"></a>
+        <h1 style="font-size: 30px;">УСО «Логишинский дом милосердия»</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="services.html">Услуги</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="staff.html">Персонал</a></li>
+            </ul>
+        </nav>
+    </div> -->
+    <div class="navbar">
+            <a href="index.html"><img src="3.png" alt="logo"></a>
+            <a href="index.html">Главная</a>
+            <div class="dropdown">
+                <button class="dropbtn">Меню
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <!-- <a href="about.html">О нас</a> -->
+                    <a href="services.html">Услуги</a>
+                    <a href="contacts.html">Контакты</a>
+                    <!-- <a href="staff.html">Сотрудники</a> -->
+                    <a href="gallery.html">Галерея</a>
+                    <a href="history.html">История</a>
+                    <a href="info.html">Документация</a>
+                </div>
+            </div>
+            <button class="vision-btn" onclick="toggleVision()">
+                👁 Версия для слабовидящих
+            </button>
+        </div>
+</header>
+
+<main>
+
+    <section class="services reveal">
+        <div class="container">
+
+            <h2 style="font-size: 38px; font-family: 'Rosarium', serif; text-align:center;">
+                <i>История Логишинского дома милосердия</i>
+            </h2>
+
+            <div class="indexDescript" style="margin-top:40px; line-height:1.3; text-align:justify;">
+
+                <p>
+                    Инициатором и главным финансовым исполнителем идеи строительства Дома Милосердия в Логишине стал Монашеский Орден Отцов Орионистов. 
+                    Главными заданиями и миссией Ордена являются несение помощи всем нуждающимся и опека над наиболее незащищёнными и социально 
+                    уязвимыми слоями общества. Следуя принципам духовного основателя ордена – Кс. Луиджи Орионе, руководствуясь целью оказания помощи 
+                    наиболее нуждающимся, в начале двухтысячного года с благословения Святого Ойца, при поддержке Его Эминэнции кардинала Казимира 
+                    Свёнтка,  кс. Станислав Павлина начал организацию строительства Дома Милосердия в Логишине.
+                </p>
+                
+                <p>
+                    Благодаря инициативе и финансовой поддержке Монашеского Ордена Отцов Орионистов, в 2010 году строительство Дома было  завершено. 
+                    19 ноября 2011г. Дом Милосердия был освящён Апостольским Нунцием Арцибискупом Клавдыё Гуджэроцци, в присутствии Митрополита 
+                    Минско-Могилёвского Тадэушем Кондрусевичем.
+                </p>
+
+                <p>
+                    Логишинский Дом Милосердия — это первое и на сегодняшний день единственное открытое заведение социального типа, находящееся на 
+                    территории Пинской Епархии Католического Костёла на Беларуси. Учредителем учреждения является религиозная организация 
+                    «Римско-католический Костёл Святых Петра и Павла в Логишине». Главной задачей и целью, прописанными в Уставе Дома Милосердия 
+                    является оказание  помощи пожилым людям, независимо от их национальности, вероисповедования и религиозной конфессии.
+                </p>
+                
+                <p>
+                    Дом Милосердия расположен на 2 гектарах земли, общая полезная площадь  2011 м2.
+                </p>
+                
+                <p>                          
+                    Дом Милосердия не получает никакой коммерческой прибыли, также не получает средств из государственного бюджета. Дом Милосердия 
+                    существует и функционирует за счет добровольных пожертвований и части пенсионных перечислений резидентов Дома Милосердия в размере 
+                    90%.  Но этого не достаточно для покрытия всех расходов, это связано с оплатой обслуживающего персонала, ФСЗН, оплатой за питание, 
+                    электричество, услуги ЖКХ, отопление дома, газ для кухни, санитарных служб и т.д. Необходимые дополнительные финансовые средства на 
+                    содержание Дома собираются с пожертвований людей доброй воли.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- <div class="gallery-buttons reveal">
+        <button onclick="filterGallery('all')">
+            Все
+        </button>
+        <button onclick="filterGallery('territory')">
+            Территория
+        </button>
+        <button onclick="filterGallery('events')">
+            Мероприятия
+        </button>
+        <button onclick="filterGallery('staff')">
+            Персонал
+        </button>
+    </div>
+    <div class="gallery-grid reveal">
+        <img src="1.jpg" data-category="territory" class="gallery-img">
+        <img src="2.jpg" data-category="territory" class="gallery-img">
+        <img src="4.jpg" data-category="territory" class="gallery-img">
+        <img src="5.jpg" data-category="territory" class="gallery-img">
+        <img src="6.jpg" data-category="events" class="gallery-img">
+        <img src="7.jpg" data-category="events" class="gallery-img">
+        <img src="8.jpg" data-category="events" class="gallery-img">
+    </div> -->
+    <!-- Окно просмотра фото -->
+    <!-- <div class="photo-modal" id="photoModal">
+        <span class="close-photo">
+            &times;
+        </span>
+        <button class="prev-photo">
+            ❮
+        </button>
+        <div class="photo-content">
+            <img id="modalImage">
+            <div class="photo-counter" id="photoCounter">
+                1 / 1
+            </div>
+        </div>
+        <button class="next-photo">
+            ❯
+        </button>
+    </div> -->
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 УСО "Логишинский дом милосердия". Все права защищены.</p>
+    </div>
+</footer>
+<button id="topBtn">
+        ↑
+    </button>
+<script>
+    //Скрипт версии для слабовидящих
+        function toggleVision() {
+            document.body.classList.toggle("vision-mode");
+            if(document.body.classList.contains("vision-mode")){
+                localStorage.setItem("visionMode", "enabled");
+            }
+            else{
+                localStorage.setItem("visionMode", "disabled");
+            }
+        }
+        // Проверяем при загрузке страницы
+        window.onload = function(){
+            if(localStorage.getItem("visionMode") === "enabled"){
+                document.body.classList.add("vision-mode");
+            }
+        }
+
+        //Плавное появление блоков при скроллинге
+        const reveals = document.querySelectorAll(".reveal");
+        function reveal(){
+            for(let i = 0; i < reveals.length; i++){
+                let windowHeight = window.innerHeight;
+                let elementTop = reveals[i].getBoundingClientRect().top;
+                let elementVisible = 100;
+            if(elementTop < windowHeight - elementVisible){
+                reveals[i].classList.add("active");
+            }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        //Кнопка Наверх
+        let topBtn = document.getElementById("topBtn");
+        window.onscroll = function(){
+            if(document.documentElement.scrollTop > 400){
+                topBtn.style.display="block";
+            }
+            else{
+                topBtn.style.display="none";
+            }
+        };
+        topBtn.onclick=function(){
+            window.scrollTo({
+                top:0,
+                behavior:"smooth"
+            });
+        };
+
+        let currentImages = [];
+        let currentIndex = 0;
+        const photoCounter = document.getElementById("photoCounter");
+        // фильтр категорий
+        function filterGallery(category){
+            let images=document.querySelectorAll(".gallery-img");
+            images.forEach(img=>{
+                if(category=="all" || img.dataset.category==category){
+                    img.style.display="block";
+                }
+                else{
+                    img.style.display="none";
+                }
+            });
+        }
+        // открытие фото
+        const galleryImages=document.querySelectorAll(".gallery-img");
+        const modal=document.getElementById("photoModal");
+        const modalImage=document.getElementById("modalImage");
+        galleryImages.forEach((img)=>{
+            img.onclick=function(){
+                currentImages=[];
+                // собираем только видимые фото
+                document.querySelectorAll(".gallery-img").forEach(photo=>{
+                    if(photo.style.display!="none"){
+                        currentImages.push(photo.src);
+                    }
+                });
+                currentIndex=currentImages.indexOf(img.src);
+                showPhoto();
+                modal.style.display="flex";
+            }
+        });
+        // показать фото
+        function showPhoto(){
+            modalImage.style.animation="none";
+            setTimeout(()=>{
+                modalImage.src=currentImages[currentIndex];
+                // запускаем новую анимацию
+                modalImage.style.animation="photoAppear .35s ease";
+            },50);
+            // обновляем счетчик
+            photoCounter.textContent =
+            (currentIndex + 1) + " / " + currentImages.length;
+        }
+        // вперед
+        document.querySelector(".next-photo").onclick=function(){
+            currentIndex++;
+            if(currentIndex>=currentImages.length){
+                currentIndex=0;
+            }
+            showPhoto();
+        }
+        // назад
+        document.querySelector(".prev-photo").onclick=function(){
+            currentIndex--;
+            if(currentIndex<0){
+                currentIndex=currentImages.length-1;
+            }
+            showPhoto();
+        }
+        // закрытие
+        document.querySelector(".close-photo").onclick=function(){
+            modal.style.display="none";
+        }
+        // закрытие при клике вне фото
+        modal.onclick=function(e){
+            if(e.target===modal){
+                modal.style.display="none";
+            }
+        }
+        // управление стрелками клавиатуры
+        document.addEventListener("keydown",function(e){
+            if(modal.style.display=="flex"){
+                if(e.key==="ArrowRight"){
+                    document.querySelector(".next-photo").click();
+                }
+                if(e.key==="ArrowLeft"){
+                    document.querySelector(".prev-photo").click();
+                }
+                if(e.key==="Escape"){
+                    modal.style.display="none";
+                }
+            }
+        });
+</script>
+</body>
+</html>

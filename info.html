@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Документация</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="3.png">
+</head>
+<body>
+    <header>
+        <!-- <div class="container">
+            <a href="index.html"><img src="3.png" alt="logo"></a>
+            <h1 style="font-size: 30px;">УСО «Логишинский дом милосердия»</h1>
+            <nav>
+                <ul>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="staff.html">Персонал</a></li>
+                    
+                </ul>
+            </nav>
+        </div> -->
+        <div class="navbar">
+            <a  class="imgnavbar"href="index.html"><img src="3.png" alt="logo"></a>
+            <a href="index.html">Главная</a>
+            <div class="dropdown">
+                <button class="dropbtn">Меню
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <!-- <a href="about.html">О нас</a> -->
+                    <a href="services.html">Услуги</a>
+                    <a href="contacts.html">Контакты</a>
+                    <!-- <a href="staff.html">Сотрудники</a> -->
+                    <a href="gallery.html">Галерея</a>
+                    <a href="history.html">История</a>
+                    <a href="info.html">Документация</a>
+                </div>
+            </div>
+            <button class="vision-btn" onclick="toggleVision()">
+                👁 Версия для слабовидящих
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="services reveal">
+            <div class="container">
+                <h2 style="font-family:'Rosarium', serif">
+                    Полезная информация
+                </h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        📄
+                        <h3>
+                            Правила проживания
+                        </h3>
+                        <p>
+                            Основные правила и рекомендации
+                            для комфортного пребывания.
+                        </p>
+                        <a href="#">
+                            Открыть документ
+                        </a>
+                    </div>
+                <div class="info-card">
+                    📄
+                    <h3>
+                        Перечень услуг
+                    </h3>
+                    <p>
+                        Информация о социальных услугах
+                        учреждения.
+                    </p>
+                    <a href="#">
+                        Открыть документ
+                    </a>
+                </div>
+                <div class="info-card">
+                    📄
+                    <h3>
+                        Права получателей услуг
+                    </h3>
+                    <p>
+                        Основная информация
+                        о правах и обязанностях.
+                    </p>
+                    <a href="#">
+                        Подробнее
+                    </a>
+                </div>
+            </div>
+        </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 УСО "Логишинский дом милосердия". Все права защищены.</p>
+        </div>
+    </footer>
+    <button id="topBtn">
+        ↑
+    </button>
+    <script>
+        //Скрипт версии для слабовидящих
+        function toggleVision() {
+            document.body.classList.toggle("vision-mode");
+            if(document.body.classList.contains("vision-mode")){
+                localStorage.setItem("visionMode", "enabled");
+            }
+            else{
+                localStorage.setItem("visionMode", "disabled");
+            }
+        }
+        // Проверяем при загрузке страницы
+        window.onload = function(){
+            if(localStorage.getItem("visionMode") === "enabled"){
+                document.body.classList.add("vision-mode");
+            }
+        }
+
+        //Плавное появление блоков при скроллинге
+        const reveals = document.querySelectorAll(".reveal");
+        function reveal(){
+            for(let i = 0; i < reveals.length; i++){
+                let windowHeight = window.innerHeight;
+                let elementTop = reveals[i].getBoundingClientRect().top;
+                let elementVisible = 100;
+            if(elementTop < windowHeight - elementVisible){
+                reveals[i].classList.add("active");
+            }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        //Кнопка Наверх
+        let topBtn = document.getElementById("topBtn");
+        window.onscroll = function(){
+            if(document.documentElement.scrollTop > 400){
+                topBtn.style.display="block";
+            }
+            else{
+                topBtn.style.display="none";
+            }
+        };
+        topBtn.onclick=function(){
+            window.scrollTo({
+                top:0,
+                behavior:"smooth"
+            });
+        };
+    </script>
+</body>
+</html>
